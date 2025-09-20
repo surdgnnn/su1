@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="tr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Dolap Çöp Olmasın — Dünya Temizlik Günü</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <meta name="description" content="Dünya Temizlik Günü için kıyafet kirliliğine dikkat çeken interaktif tek sayfa site örneği." />
+  <style>
+    /* Küçük ekstra stiller */
+    .fade-in { animation: fadeIn .9s ease both; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(10px);} to { opacity: 1; transform: translateY(0);} }
+    .shirt-card { transition: transform .2s, box-shadow .2s; }
+    .shirt-card:hover { transform: translateY(-6px); box-shadow: 0 10px 25px rgba(0,0,0,.12); }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-900 leading-relaxed">
+  <header class="bg-gradient-to-r from-emerald-600 to-sky-600 text-white py-10">
+    <div class="container mx-auto px-6">
+      <h1 class="text-4xl md:text-5xl font-extrabold drop-shadow">Dolap Çöp Olmasın</h1>
+      <p class="mt-3 text-lg md:text-xl max-w-2xl">Dünya Temizlik Günü için kıyafet kirliliğine dikkat çek. Dolabını temizle, kıyafetleri yeniden yaşat.</p>
+      <div class="mt-6 flex gap-3">
+        <a href="#test" class="bg-white text-emerald-600 px-4 py-2 rounded-lg font-semibold shadow">Dolap Detoksunu Başlat</a>
+        <a href="#nasil" class="border border-white/30 px-4 py-2 rounded-lg">Nasıl Katılabilirsin?</a>
+      </div                 >
+    </div>
+    <section class="faq">
+  <h2>SSS — Sıkça Sorulan Sorular</h2>
+
+  <div class="faq-item">
+    <button class="faq-question">1. Kıyafet bağışlamak için nereye gidebilirim?</button>
+    <div class="faq-answer">
+      <p>Yakınınızdaki sosyal yardım kuruluşları veya ikinci el mağazalarına bağış yapabilirsiniz.</p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question">2. Kullanılmayan kıyafetleri nasıl değerlendirebilirim?</button>
+    <div class="faq-answer">
+      <p>Onarıp tekrar kullanabilir, upcycle projelerinde değerlendirebilir veya bağışlayabilirsiniz.</p>
+    </div>
+  </div>
+
+  <div class="faq-item">
+    <button class="faq-question">3. Dolabımı nasıl organize edebilirim?</button>
+    <div class="faq-answer">
+      <p>Son 6 ayda giymediğiniz parçaları ayırın, kategorilere göre düzenleyin ve ihtiyaç duyulmayanları bağışlayın.</p>
+    </div>
+  </div>
+</section>
+
+  </header>
+
+  <main class="container mx-auto px-6 py-12">
+    <!-- Sayaç -->
+    <section class="grid md:grid-cols-2 gap-8 items-center fade-in">
+      <div>
+        <h2 class="text-2xl font-bold">Her yıl kaç kıyafet çöp oluyor?</h2>
+        <p class="mt-3 text-slate-700">Hızlı moda nedeniyle milyonlarca ton tekstil atığı oluşuyor. Aşağıdaki sayaç bugün tahmini kaç parça atıldığına dair interaktif bir görsel sunar.</p>
+        <div class="mt-6 bg-white p-6 rounded-2xl shadow">
+          <div class="text-sm text-slate-500">Tahmini bugünkü atılan kıyafet sayısı</div>
+          <div id="counter" class="text-4xl font-extrabold mt-2">0</div>
+          <div class="mt-4 text-slate-600 text-sm">(Bu sayı örnek veridir — gerçek verilerle senkronize edebilirsin.)</div>
+          <div class="mt-6 flex gap-3">
+            <button id="boost" class="px-4 py-2 bg-emerald-600 text-white rounded">Hızlandır</button>
+            <button id="reset" class="px-4 py-2 border rounded">Sıfırla</button>
+          </div>
+        </div>
+      </div>
+      <div class="bg-white p-6 rounded-2xl shadow">
+        <h3 class="font-semibold">Kıyafetlerin hikâyesi</h3>
+        <ul class="mt-4 space-y-3 text-slate-700">
+          <li class="p-3 rounded-lg bg-slate-50">"Bu tişört 1 kere giyildi. Sonra unutuldu."</li>
+          <li class="p-3 rounded-lg bg-slate-50">"Bu mont, onarım bekliyor — 3 kibrit değişse yenilenir."</li>
+          <li class="p-3 rounded-lg bg-slate-50">"Bu etek yeniden boyanıp upcycle projesine giderse harika olur."</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- Neden bölüm -->
+    <section id="neden" class="mt-12 fade-in">
+      <h2 class="text-2xl font-bold">Neden Kıyafet Kirliliği?</h2>
+      <div class="mt-4 grid md:grid-cols-3 gap-4">
+        <div class="bg-white p-4 rounded-lg shadow">
+          <h4 class="font-semibold">Su Tüketimi</h4>
+          <p class="text-sm mt-2">Bir pamuk tişörtü üretmek binlerce litre su gerektirebilir.</p>
+        </div>
+        <div class="bg-white p-4 rounded-lg shadow">
+          <h4 class="font-semibold">Atık</h4>
+          <p class="text-sm mt-2">Kullanılıp atılan kıyafetler depolarda çürür veya yakılır.</p>
+        </div>
+        <div class="bg-white p-4 rounded-lg shadow">
+          <h4 class="font-semibold">Kimyasallar</h4>
+          <p class="text-sm mt-2">Boya ve işleme kimyasalları çevreyi kirletir.</p>
+        </div>
+      </div>
+    </section>
+<section class="block">
+  <div class="image">
+    <img src="resim.jpg" alt="örnek">
+  </div>
+  <div class="text">
+    <h2>Başlık</h2>
+    <p>Burada açıklama metni var.</p>
+  </div>
+  
+<section class="card-container">
+  <div class="card">
+    <h3>Kart 1</h3>
+    <p>Açıklama metni 1</p>
+  </div>
+  <div class="card">
+    <h3>Kart 2</h3>
+    <p>Açıklama metni 2</p>
+  </div>
+  <div class="card">
+    <h3>Kart 3</h3>
+    <p>Açıklama metni 3</p>
+  </div>
+</section>
+
+</section>
+
+    <!-- Nasıl Katılabilirsin? -->
+    <section id="nasil" class="mt-12 fade-in">
+      <h2 class="text-2xl font-bold">Nasıl Katılabilirsin?</h2>
+      <div class="mt-4 grid md:grid-cols-3 gap-4">
+        <div class="bg-white p-6 rounded-lg shadow text-center">
+          <h4 class="font-semibold">Bağışla</h4>
+          <p class="mt-2 text-sm">İhtiyaç sahiplerine bağışla — temiz ve kullanılabilir olanları ayır.</p>
+        </div>
+        <div class="bg-white p-6 rounded-lg shadow text-center">
+          <h4 class="font-semibold">Onar & Yeniden Kullan</h4>
+          <p class="mt-2 text-sm">Küçük onarımlar kıyafetin ömrünü uzatır.</p>
+        </div>
+        <div class="bg-white p-6 rounded-lg shadow text-center">
+          <h4 class="font-semibold">Upcycle Projeleri</h4>
+          <p class="mt-2 text-sm">Kıyafetleri yeniden tasarla — çantaya, örtüye dönüştür.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Dolap Detoksu (interaktif) -->
+    <section id="test" class="mt-12 fade-in">
+      <h2 class="text-2xl font-bold">Dolap Detoksu — 2 dakikada biten test</h2>
+      <p class="mt-2 text-slate-700">Aşağıdaki soruları cevapla, sana kişisel öneriler verelim.</p>
+      <div class="mt-4 bg-white p-6 rounded-lg shadow">
+        <div class="grid gap-4 md:grid-cols-2">
+          <label class="block">
+            <div class="text-sm font-medium">Son 6 ayda giymediğin parça sayısı</div>
+            <input id="unused" type="range" min="0" max="100" value="10" class="w-full mt-2">
+            <div class="text-xs text-slate-500 mt-1">Seçili: <span id="unused-val">10</span> parça</div>
+          </label>
+
+          <label class="block">
+            <div class="text-sm font-medium">Onarılabilir parçalar</div>
+            <select id="repair" class="w-full mt-2 rounded border px-3 py-2">
+              <option value="0">0%</option>
+              <option value="25">%25</option>
+              <option value="50">%50</option>
+              <option value="75">%75</option>
+              <option value="100">%100</option>
+            </select>
+          </label>
+        </div>
+        <div class="mt-4 flex gap-3">
+          <button id="recommend" class="px-4 py-2 bg-emerald-600 text-white rounded">Öneri Al</button>
+          <button id="shareResult" class="px-4 py-2 border rounded">Sonucu Paylaş</button>
+        </div>
+        <div id="recArea" class="mt-4 hidden bg-slate-50 p-4 rounded">
+          <h4 class="font-semibold">Öneriler</h4>
+          <ul id="recList" class="mt-2 list-disc pl-5 text-slate-700"></ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- Galeri küçük kartlar -->
+    <section class="mt-12 fade-in">
+      <h2 class="text-2xl font-bold">Dönüştürme Fikirleri</h2>
+      <div class="mt-4 grid sm:grid-cols-2 md:grid-cols-4 gap-4">
+        <div class="p-4 bg-white rounded-lg shirt-card">
+          <img src="https://images.unsplash.com/photo-1520975918501-38d3b6a1b1b4?q=80&w=800&auto=format&fit=crop&s=1" alt="upcycle" class="w-full h-40 object-cover rounded">
+          <h5 class="mt-3 font-semibold">Tişörtten Çanta</h5>
+          <p class="text-sm mt-1 text-slate-600">Basit bir kesim ve dikişle tişörtten omuz çantası.</p>
+        </div>
+        <div class="p-4 bg-white rounded-lg shirt-card">
+          <img src="https://images.unsplash.com/photo-1541099649105-f69ad21f3246?q=80&w=800&auto=format&fit=crop&s=2" alt="patch" class="w-full h-40 object-cover rounded">
+          <h5 class="mt-3 font-semibold">Patchwork</h5>
+          <p class="text-sm mt-1 text-slate-600">Küçük kumaş parçalarından battaniye yap.</p>
+        </div>
+        <div class="p-4 bg-white rounded-lg shirt-card">
+          <img src="https://images.unsplash.com/photo-1503342452485-86f7f7f2f6b3?q=80&w=800&auto=format&fit=crop&s=3" alt="repair" class="w-full h-40 object-cover rounded">
+          <h5 class="mt-3 font-semibold">Onarım Atölyesi</h5>
+          <p class="text-sm mt-1 text-slate-600">Düğme & dikiş tamirleriyle yaşam süresini uzat.</p>
+        </div>
+        <div class="p-4 bg-white rounded-lg shirt-card">
+          <img src="https://images.unsplash.com/photo-1545239351-1141bd82e8a6?q=80&w=800&auto=format&fit=crop&s=4" alt="swap" class="w-full h-40 object-cover rounded">
+          <h5 class="mt-3 font-semibold">Kıyafet Takas Et</h5>
+          <p class="text-sm mt-1 text-slate-600">Komşularla takas etkinliği düzenle.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Footer / Call to Action -->
+    <section class="mt-12 text-center">
+      <div class="bg-white p-8 rounded-lg shadow inline-block">
+        <h3 class="text-xl font-bold">Hazır mısın?</h3>
+        <p class="mt-2 text-slate-700">Dünya Temizlik Günü'nde dolabını temizlemeye söz ver.</p>
+        <div class="mt-4">
+          <button onclick="alert('Teşekkürler! #DolabımıTemizledim etiketiyle paylaş.')" class="px-5 py-2 bg-emerald-600 text-white rounded">Söz Veriyorum</button>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="py-8 text-center text-sm text-slate-500">
+    © Dolap Çöp Olmasın — Dünya Temizlik Günü. Bu proje açık kaynaklıdır.
+  </footer>
+
+  <script>
+    // Sayaç örneği
+    let counterEl = document.getElementById('counter');
+    let boost = document.getElementById('boost');
+    let reset = document.getElementById('reset');
+    let count = 12500; // başlangıç örnek
+    let speed = 40; // artış hızı (ms)
+    function tick() {
+      count += Math.round(Math.random() * 5);
+      counterEl.textContent = count.toLocaleString();
+    }
+    let interval = setInterval(tick, speed);
+    boost.addEventListener('click', () => { clearInterval(interval); speed = Math.max(5, speed - 20); interval = setInterval(tick, speed); });
+    reset.addEventListener('click', () => { clearInterval(interval); count = 0; counterEl.textContent = '0'; speed = 40; interval = setInterval(tick, speed); });
+
+    // Dolap detoks test
+    const unused = document.getElementById('unused');
+    const unusedVal = document.getElementById('unused-val');
+    const repair = document.getElementById('repair');
+    const recommend = document.getElementById('recommend');
+    const recArea = document.getElementById('recArea');
+    const recList = document.getElementById('recList');
+    const shareResult = document.getElementById('shareResult');
+
+    unused.addEventListener('input', () => unusedVal.textContent = unused.value);
+
+    recommend.addEventListener('click', () => {
+      recList.innerHTML = '';
+      let unusedNum = parseInt(unused.value, 10);
+      let repairPct = parseInt(repair.value, 10);
+      let toDonate = Math.round(unusedNum * 0.6);
+      let toRepair = Math.round(unusedNum * (repairPct/100));
+      let toUpcycle = unusedNum - toDonate - toRepair;
+      if(toDonate > 0) recList.innerHTML += `<li>Yaklaşık ${toDonate} parça bağışlamayı düşün.</li>`;
+      if(toRepair > 0) recList.innerHTML += `<li>${toRepair} parça için küçük onarım atölyesi organize et.</li>`;
+      if(toUpcycle > 0) recList.innerHTML += `<li>${toUpcycle} parça upcycle projeleri için ayır.</li>`;
+      if(unusedNum === 0) recList.innerHTML += `<li>Harika! Dolabın aktif kullanılıyor — yine de bakım yap.</li>`;
+      recArea.classList.remove('hidden');
+    });
+
+    shareResult.addEventListener('click', () => {
+      const text = `Ben dolabımı temizledim! #DolabımıTemizledim`;
+      if(navigator.share) {
+        navigator.share({ title: 'Dolap Detoksu', text });
+      } else {
+        prompt('Bu metni kopyala ve paylaş:', text);
+      }
+    });
+  </script>
+  <section class="two-col">
+  <div class="image-col">
+    <img src="resim.jpg" alt="Örnek resim">
+  </div>
+  <div class="text-col">
+    <h2>Başlık</h2>
+    <p>Buraya açıklama metni geliyor. Resim solda, metin sağda olacak şekilde iki sütun düzeni kuruldu.</p>
+  </div>
+</section>
+<section class="gallery">
+  <div class="gallery-item"><img src="resim1.jpg" alt="resim 1"></div>
+  <div class="gallery-item"><img src="resim2.jpg" alt="resim 2"></div>
+  <div class="gallery-item"><img src="resim3.jpg" alt="resim 3"></div>
+  <div class="gallery-item"><img src="resim4.jpg" alt="resim 4"></div>
+  <div class="gallery-item"><img src="resim5.jpg" alt="resim 5"></div>
+  <div class="gallery-item"><img src="resim6.jpg" alt="resim 6"></div>
+</section>
+
+</body>
+<section class="circle-gallery">
+  <div class="circle-item"><img src="resim1.jpg" alt="resim 1"></div>
+  <div class="circle-item"><img src="resim2.jpg" alt="resim 2"></div>
+  <div class="circle-item"><img src="resim3.jpg" alt="resim 3"></div>
+  <div class="circle-item"><img src="resim4.jpg" alt="resim 4"></div>
+  <div class="circle-item"><img src="resim5.jpg" alt="resim 5"></div>
+  <div class="circle-item"><img src="resim6.jpg" alt="resim 6"></div>
+</section>
+<section class="map">
+  <iframe 
+    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3153.019284388452!2d-122.41941548468191!3d37.77492977975926!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x80858064d88f7f39%3A0x7e1f87e8d35ef2c8!2sSan+Francisco!5e0!3m2!1str!2str!4v1694900000000!5m2!1str!2str" 
+    width="600" 
+    height="450" 
+    style="border:0;" 
+    allowfullscreen="" 
+    loading="lazy" 
+    referrerpolicy="no-referrer-when-downgrade">
+  </iframe>
+</section>
+.map {
+  position: relative;
+  width: 100%;
+  padding-bottom: 56.25%; /* 16:9 oranı */
+  height: 0;
+  overflow: hidden;
+}
+
+.map iframe {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+</html>
